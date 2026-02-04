@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turbo-Hugo: Command Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Markdown-Tag Library -->
+    <script src="https://cdn.jsdelivr.net/npm/markdown-it/dist/markdown-it.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/MarketingPipeline/Markdown-Tag/markdown-tag.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Turbo-Hugo</h1>
+            <p class="tagline">Deploy your Hugo website with GitHub and CloudFlare - No coding experience needed!</p>
+        </header>
+
+        <!-- Command Generator Section -->
+        <section class="generator-section">
+            <h2>⚡ Command Generator</h2>
+            <p>Fill in the details below to generate your custom setup commands:</p>
+            
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="sitename">Site Name</label>
+                    <input type="text" id="sitename" placeholder="e.g., myblog" value="myblog">
+                    <small>This will be your website folder name</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="theme">Theme Name</label>
+                    <input type="text" id="theme" placeholder="e.g., ananke" value="ananke">
+                    <small>The Hugo theme for your site</small>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Your Operating System</label>
+                <div class="platform-buttons">
+                    <button class="platform-btn active" data-platform="linux" onclick="selectPlatform('linux')">
+                        🐧 Linux
+                    </button>
+                    <button class="platform-btn" data-platform="macos" onclick="selectPlatform('macos')">
+                        🍎 macOS
+                    </button>
+                    <button class="platform-btn" data-platform="windows" onclick="selectPlatform('windows')">
+                        🪟 Windows
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>How do you prefer to work with Git?</label>
+                <div class="option-group">
+                    <label class="radio-label">
+                        <input type="radio" name="git-method" value="desktop" checked>
+                        <span>GitHub Desktop (Recommended for beginners)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="git-method" value="vscode">
+                        <span>VS Code (Source Control panel)</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="git-method" value="cli">
+                        <span>Command Line (I'm comfortable with terminals)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="vscode-local">
+                    <span>I want to install VS Code locally for editing</span>
+                </label>
+            </div>
+
+            <div class="commands-output">
+                <h3>Your Commands</h3>
+                
+                <div class="command-block">
+                    <div class="command-header">
+                        <span>Quick Setup (Copy & Paste)</span>
+                        <button class="copy-btn" onclick="copyCommand('full-command')">📋 Copy</button>
+                    </div>
+                    <pre id="full-command"></pre>
+                </div>
+
+                <div class="command-block">
+                    <div class="command-header">
+                        <span>Step-by-Step: Install Tools</span>
+                        <button class="copy-btn" onclick="copyCommand('install-command')">📋 Copy</button>
+                    </div>
+                    <pre id="install-command"></pre>
+                </div>
+
+                <div class="command-block">
+                    <div class="command-header">
+                        <span>Step-by-Step: Create Site</span>
+                        <button class="copy-btn" onclick="copyCommand('create-command')">📋 Copy</button>
+                    </div>
+                    <pre id="create-command"></pre>
+                </div>
+
+                <div class="next-steps" id="next-steps">
+                    <h4>Next Steps</h4>
+                    <div id="next-steps-content"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentation Tabs -->
+        <section class="docs-section">
+            <h2>📚 Documentation</h2>
+            <div class="tabs">
+                <button class="tab-btn active" onclick="showTab('quickstart')">Quickstart</button>
+                <button class="tab-btn" onclick="showTab('manual')">Manual Guide</button>
+            </div>
+
+            <div class="tab-content">
+                <div id="quickstart" class="tab-panel active">
+                    <md src="../docs/quickstart.md"></md>
+                </div>
+                <div id="manual" class="tab-panel">
+                    <md src="../docs/manual-guide.md"></md>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Made with ❤️ for beginners | 
+                <a href="https://github.com/yourusername/turbo-hugo">GitHub</a> | 
+                <a href="https://gohugo.io">Hugo</a> | 
+                <a href="https://pages.cloudflare.com">CloudFlare Pages</a>
+            </p>
+        </footer>
+    </div>
+
+    <!-- Toast notification -->
+    <div id="toast" class="toast">Copied to clipboard!</div>
+
+    <script src="app.js"></script>
+</body>
+</html>
